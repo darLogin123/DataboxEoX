@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<body style="margin:0;background:transparent;font-family:sans-serif;">
+  <audio id="bgm" src="Legacy_RobloxLogo_Music.mp3" autoplay loop muted playsinline></audio>
+  <button id="unmuteBtn" style="padding:8px 14px;cursor:pointer;">開啟聲音</button>
+  <script>
+    const bgm = document.getElementById('bgm');
+    const btn = document.getElementById('unmuteBtn');
+    function tryPlayUnmuted() {
+      bgm.muted = false;
+      bgm.play().then(() => { btn.style.display = 'none'; }).catch(() => {});
+    }
+    bgm.play().catch(() => {});
+    btn.addEventListener('click', tryPlayUnmuted);
+    window.addEventListener('pointerdown', tryPlayUnmuted, { once: true });
+  </script>
+</body>
+</html>
